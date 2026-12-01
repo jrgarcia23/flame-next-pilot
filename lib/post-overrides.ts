@@ -22,6 +22,11 @@ export type PostOverride = {
 
 // clave: `<lang>/<slug>`
 const OVERRIDES: Record<string, PostOverride> = {
+  // ---------- NRF 2027 (post corporativo EN, 2026-12-01, SEO del agente) ----------
+  "en/flame-analytics-at-nrf-2027-booth-2709": {
+    seoTitle: "NRF 2027: Visit Booth #2709 in New York",
+    seoDescription: "Flame Analytics will be at NRF 2027, January 10–12, Javits Center, New York, Booth #2709. See how AI turns your existing cameras into retail analytics.",
+  },
   // ---------- 10 TITLES + EXCERPTS reescritos ----------
   "en/what-to-look-for-in-your-best-shopping-mall": {
     title: "Best Stores in a Shopping Mall: What Makes a Great Tenant Mix (2026)",
