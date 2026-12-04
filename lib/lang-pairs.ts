@@ -41,6 +41,7 @@ const SERVICE_PAGES: Pair[] = [
 
 // Posts blog con traducción confirmada (los importantes por tráfico GSC).
 const POSTS: Pair[] = [
+  { es: "flame-analytics-en-nrf-2027-stand-2709", en: "flame-analytics-at-nrf-2027-booth-2709" },
   // (Vacío inicialmente. Añadir cuando se confirme con SE Ranking o GSC que ambos
   // existen y son traducción 1:1, no contenido distinto reutilizando slug parecido.)
   // Comparativas de conteo: misma estructura y mismos 5 proveedores (verificado 14-oct-2026).
