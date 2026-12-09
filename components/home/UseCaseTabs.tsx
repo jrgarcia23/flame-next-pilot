@@ -3,7 +3,7 @@ import { useId, useRef, useState, type KeyboardEvent } from "react";
 import type { HomeUseCase } from "@/lib/home-use-cases";
 import { HOME_USE_CASE_MEDIA } from "@/lib/home-use-cases";
 
-// Home v2 · casos de uso, variante A4 «profundidad editorial» de la maqueta T4b (elegida por JR), sin el recorte
+// Home v2 · casos de uso, variante A4 (9-dic: pestañas y contenido en una sola tarjeta, sin caja flotante ni perspectiva) «profundidad editorial» de la maqueta T4b (elegida por JR), sin el recorte
 // flotante. Fila superior con los 9 nombres y una píldora navy que se desliza; debajo, captura real del dashboard en
 // leve perspectiva y, a la derecha, intro grande + descripción + viñetas + enlace. En móvil, rejilla de 3 columnas.
 // Pestañas accesibles (tablist, foco itinerante, flechas, Inicio/Fin). Los 9 paneles se apilan en la misma celda
@@ -78,22 +78,28 @@ export default function UseCaseTabs({ items, lang }: { items: HomeUseCase[]; lan
         .uct { --out: cubic-bezier(.23,1,.32,1); --ring: rgb(21 22 58 / .09);
           --sh-win: 0 1px 1px rgb(21 22 58/.05), 0 8px 16px -6px rgb(21 22 58/.1), 0 32px 64px -24px rgb(21 22 58/.22), 0 72px 120px -48px rgb(21 22 58/.2); color: var(--color-navy); }
         .uct-i { flex: none; }
-        .uct-tabs { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); background: #fff; border-radius: 18px; padding: 6px;
-          box-shadow: 0 0 0 1px var(--ring), 0 10px 24px -14px rgb(21 22 58 / .2); margin-bottom: 56px; }
-        .uct-tabs button { position: relative; z-index: 1; font: 500 14.5px/1.2 var(--font-display); letter-spacing: -.006em; padding: 11px 4px 12px; text-align: center;
-          color: #50596e; background: none; border: 0; cursor: pointer; border-radius: 13px; transition: color 180ms ease; }
+        /* 9-dic (JR): pestañas y contenido en UNA tarjeta; las pestañas son su cabecera, no una caja flotando encima */
+        .uct { background: #fff; border-radius: 24px; overflow: hidden; box-shadow: 0 0 0 1px var(--ring), 0 24px 60px -32px rgb(21 22 58 / .28); }
+        .uct-tabs { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); padding: 0 clamp(16px, 2.4vw, 36px);
+          border-bottom: 1px solid var(--ring); }
+        .uct-tabs button { position: relative; z-index: 1; font: 500 14.5px/1.2 var(--font-display); letter-spacing: -.006em; padding: 22px 4px 20px; text-align: center;
+          color: #50596e; background: none; border: 0; cursor: pointer; transition: color 180ms ease; }
         .uct-tabs button span { display: block; }
         .uct-tabs button:hover { color: var(--color-navy); }
-        .uct-tabs button[aria-selected=true] { color: #fff; }
+        .uct-tabs button[aria-selected=true] { color: var(--color-navy); }
         .uct-tabs button:active span { transform: translateY(.5px); }
-        .uct-tabs button:focus-visible { outline: 2px solid var(--color-accent-deep); outline-offset: 2px; }
-        .uct-ind { position: absolute; pointer-events: none; left: 6px; top: 6px; bottom: 6px; width: calc((100% - 12px) / var(--n)); background: var(--color-navy); border-radius: 13px;
-          transform: translateX(calc(var(--i, 0) * 100%)); transition: transform 320ms var(--out); }
+        .uct-tabs button:focus-visible { outline: 2px solid var(--color-accent-deep); outline-offset: -4px; border-radius: 10px; }
+        .uct-ind { position: absolute; pointer-events: none; left: clamp(16px, 2.4vw, 36px); bottom: -1px; height: 3px; width: calc((100% - 2 * clamp(16px, 2.4vw, 36px)) / var(--n));
+          background: var(--color-navy); border-radius: 3px 3px 0 0; transform: translateX(calc(var(--i, 0) * 100%)); transition: transform 320ms var(--out); }
         .uct-st { display: grid; grid-template-columns: minmax(0, 1fr); }
         .uct-st > * { grid-area: 1 / 1; min-width: 0; }
         .uct-st > .is-off { visibility: hidden; transition: visibility 0s linear 240ms; }
         .uct-p:focus-visible { outline: 2px solid var(--color-accent-deep); outline-offset: 6px; border-radius: 14px; }
-        .uct-p { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); gap: 64px; align-items: center; }
+        .uct-p { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); align-items: stretch; }
+        .uct-p:focus-visible { outline-offset: -4px; }
+        /* La captura vive en una zona tintada que sangra hasta el borde de la tarjeta (abajo y a la izquierda) */
+        .uct-cap { background: linear-gradient(160deg, #eef4fb 0%, #e3edf8 100%); padding: clamp(28px, 3.4vw, 48px) 0 0 clamp(28px, 3.4vw, 48px); display: flex; align-items: stretch; }
+        .uct-tx { padding: clamp(32px, 3.6vw, 56px) clamp(28px, 3.4vw, 52px); justify-content: center; }
         .uct-tx { display: flex; flex-direction: column; align-items: flex-start; }
         .uct-tx > * { transition: opacity 240ms var(--out), transform 320ms var(--out); }
         .is-off .uct-tx > * { opacity: 0; transform: translateY(6px); transition: opacity 80ms linear, transform 0s linear 80ms; }
@@ -102,8 +108,10 @@ export default function UseCaseTabs({ items, lang }: { items: HomeUseCase[]; lan
         .uct-cap { transition: opacity 240ms var(--out); }
         .is-off .uct-cap { opacity: 0; }
         .uct-scene { position: relative; perspective: 2200px; }
-        .uct-frame { position: relative; aspect-ratio: 1.74; background: #fff; border-radius: 14px; overflow: hidden; transform: rotateY(5deg) rotateX(1deg); transform-origin: 0 50%;
-          box-shadow: 0 0 0 1px var(--ring), var(--sh-win); }
+        .uct-scene { width: 100%; display: flex; }
+        /* La captura ocupa todo el alto de la zona tintada (sin hueco arriba), recortada por abajo y la derecha */
+        .uct-frame { position: relative; flex: 1; min-height: 380px; background: #fff; border-radius: 14px 0 0 0; overflow: hidden;
+          box-shadow: 0 0 0 1px var(--ring), 0 18px 44px -22px rgb(21 22 58 / .3); }
         .uct-shot { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
         .uct-tx h3 { font: 400 clamp(30px, 3vw, 42px)/1.06 var(--font-display); letter-spacing: -.022em; margin: 0 0 18px; color: var(--color-navy); }
         .uct-tx p { color: var(--color-ink-2); font-size: 16.5px; line-height: 1.6; margin: 0 0 20px; text-wrap: pretty; }
@@ -119,13 +127,15 @@ export default function UseCaseTabs({ items, lang }: { items: HomeUseCase[]; lan
         .uct-go:focus-visible { outline: 2px solid var(--color-accent-deep); outline-offset: 2px; }
         @media (max-width: 1180px) { .uct-tabs button { font-size: 12.5px; } .uct-p { gap: 44px; } }
         @media (max-width: 900px) {
-          .uct-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; background: none; box-shadow: none; padding: 0; margin: 0 0 16px; border-radius: 0; }
+          .uct-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 14px; }
           .uct-ind { display: none; }
           .uct-tabs button { font: 400 12.5px/1.22 var(--font-body); padding: 9px 6px 9px 7px; text-align: left; border-radius: 9px; min-height: 50px;
             box-shadow: inset 0 0 0 1px var(--ring); color: var(--color-navy); background: #fff; }
           .uct-tabs button[aria-selected=true] { background: var(--color-navy); color: #fff; box-shadow: none; }
-          .uct-p { grid-template-columns: minmax(0, 1fr); gap: 24px; align-content: start; }
-          .uct-frame { transform: none; aspect-ratio: 1.22; }
+          .uct-p { grid-template-columns: minmax(0, 1fr); align-content: start; }
+          .uct-cap { padding: 20px 0 0 20px; }
+          .uct-tx { padding: 24px 20px 28px; }
+          .uct-frame { aspect-ratio: 1.22; min-height: 0; flex: none; width: 100%; }
           /* La captura se amplía y enfoca su zona útil para que siga legible en móvil */
           .uct-shot:not(.is-foto) { position: absolute; left: 0; top: 0; width: 190%; max-width: none; height: auto; object-fit: initial; transform: translateX(calc(var(--fx, 0%) * -1)); }
           .uct-tx h3 { font-size: 30px; }
