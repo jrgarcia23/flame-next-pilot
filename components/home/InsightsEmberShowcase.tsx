@@ -120,9 +120,30 @@ export default function InsightsEmberShowcase({ lang, ctaHref, copy }: { lang: L
           <a href={ctaHref} className="cta-btn cta-btn--lg" style={{ background: "var(--color-accent)", color: "#fff", fontWeight: 700 }}>{c ? c.cta : t.cta} <Icon name="arrow" className="w-4 h-4" /></a>
         </div>
 
-        <div className="ie-app" aria-hidden="true">
+        {/* 9-dic (JR): la app dentro de un iPad Pro (marco de aluminio, bisel negro, cámara frontal en el lado largo),
+            con la barra de estado de iPadOS y la navegación lateral de la plataforma Flame; isotipo oficial */}
+        <div className="ie-ipad" aria-hidden="true">
+         <div className="ie-screen">
+          <div className="ie-status"><b>9:41</b><span>{lang === "en" ? "Sun 22 Nov" : "dom 22 nov"}</span><i className="ie-sb">
+            <svg viewBox="0 0 18 12" width="16" height="11"><path d="M9 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A10.8 10.8 0 0 0 9 .4 10.8 10.8 0 0 0 1.3 3.5l1.2 1.3A9 9 0 0 1 9 2.2Zm0 3.6c1.5 0 2.9.6 4 1.6l1.2-1.3A7.4 7.4 0 0 0 9 4a7.4 7.4 0 0 0-5.2 2.1L5 7.4a5.6 5.6 0 0 1 4-1.6Zm0 3.6c.6 0 1.1.2 1.5.6L9 11.6 7.5 10c.4-.4.9-.6 1.5-.6Z" fill="currentColor" /></svg>
+            <span className="ie-bat"><s /></span></i></div>
+          <div className="ie-app">
+          <nav className="ie-nav">
+            <img src="/home-v2/flame-isotipo-blanco.png" alt="" className="ie-navlogo" />
+            {[
+              <path key="a" d="M4 13h6V4H4zm0 7h6v-5H4zm10 0h6v-9h-6zm0-16v5h6V4z" />,
+              <path key="b" d="M5 20V10m7 10V4m7 16v-7" />,
+              <path key="c" d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Zm0-8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z" />,
+              <path key="d" d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z" />,
+              <path key="e" d="M3 8.5a2 2 0 0 1 2-2h8.5a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm12.5 2.5 5.5-3v8l-5.5-3" />,
+              <path key="f" d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm7.4-3a7.4 7.4 0 0 0-.1-1.2l2-1.6-2-3.4-2.4.9a7.5 7.5 0 0 0-2-1.2L14.5 3h-5l-.4 2.5a7.5 7.5 0 0 0-2 1.2l-2.4-.9-2 3.4 2 1.6a7.4 7.4 0 0 0 0 2.4l-2 1.6 2 3.4 2.4-.9a7.5 7.5 0 0 0 2 1.2l.4 2.5h5l.4-2.5a7.5 7.5 0 0 0 2-1.2l2.4.9 2-3.4-2-1.6c.1-.4.1-.8.1-1.2Z" />,
+            ].map((d, k) => (
+              <span key={k} className={`ie-navi${k === 3 ? " is-on" : ""}${k === 5 ? " ie-navlast" : ""}`}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{d}</svg></span>
+            ))}
+            <span className="ie-navav">CO</span>
+          </nav>
+          <div className="ie-appmain">
           <div className="ie-top">
-            <span className="ie-logo"><svg viewBox="0 0 24 24" width="15" height="15"><path d="M12 2.8c3.6 4.2 6.4 7.7 6.4 11.4A6.4 6.4 0 0 1 12 20.6a6.4 6.4 0 0 1-6.4-6.4C5.6 10.5 8.4 7 12 2.8Z" fill="#fff" /></svg></span>
             <strong>{t.app}</strong>
             <span className="ie-seg"><b>{t.daily}</b><span>{t.weekly}</span></span>
             <span className="ie-etog"><EmberMark size={18} />Ember</span>
@@ -176,6 +197,10 @@ export default function InsightsEmberShowcase({ lang, ctaHref, copy }: { lang: L
               <small className="ie-disc">{t.disclaimer}</small>
             </div>
           </div>
+          </div>
+          </div>
+          <span className="ie-home" />
+         </div>
         </div>
       </div>
       <style>{`
@@ -189,10 +214,28 @@ export default function InsightsEmberShowcase({ lang, ctaHref, copy }: { lang: L
         .ie-bul li { display: flex; gap: 10px; align-items: center; font-size: 15.5px; font-weight: 500; }
         .ie-check { display: inline-flex; width: 22px; height: 22px; align-items: center; justify-content: center; border-radius: 999px; background: rgb(49 177 248 / 0.2); color: var(--color-accent); flex-shrink: 0; }
 
-        .ie-app { background: #f4f6fa; color: var(--color-navy); border-radius: 18px; overflow: hidden; box-shadow: 0 50px 100px -40px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.08); }
+        .ie-ipad { position: relative; padding: 2px; border-radius: 34px; background: linear-gradient(145deg, #c9ccd3 0%, #8e929b 22%, #e2e4e8 48%, #7d818a 78%, #b7bac1 100%);
+          box-shadow: 0 60px 110px -40px rgb(0 0 0 / 0.75), 0 0 0 1px rgb(0 0 0 / 0.35); }
+        .ie-ipad::before { content: ""; position: absolute; top: 9px; left: 50%; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #3b4a6b, #0b0d14 60%); z-index: 3; }
+        .ie-screen { position: relative; background: #0a0a0c; border-radius: 32px; padding: 16px; }
+        .ie-screen > .ie-status, .ie-screen > .ie-app { position: relative; }
+        .ie-status { display: flex; align-items: center; gap: 8px; height: 22px; padding: 0 16px; background: #fff; border-radius: 18px 18px 0 0; font-size: 11px; color: var(--color-navy); }
+        .ie-status b { font-weight: 600; } .ie-status span { color: var(--color-ink-2); }
+        .ie-sb { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-style: normal; }
+        .ie-bat { width: 22px; height: 11px; border: 1.2px solid currentColor; border-radius: 3.5px; padding: 1.2px; opacity: .9; position: relative; }
+        .ie-bat::after { content: ""; position: absolute; right: -3.5px; top: 3px; width: 1.6px; height: 3.6px; border-radius: 1px; background: currentColor; }
+        .ie-bat s { display: block; height: 100%; width: 78%; border-radius: 1.5px; background: currentColor; }
+        .ie-home { position: absolute; left: 50%; bottom: 22px; width: 150px; height: 4px; margin-left: -75px; border-radius: 3px; background: rgb(21 22 58 / 0.55); z-index: 3; }
+        .ie-app { background: #f4f6fa; color: var(--color-navy); border-radius: 0 0 18px 18px; overflow: hidden; display: grid; grid-template-columns: 54px minmax(0, 1fr); }
+        .ie-appmain { min-width: 0; display: flex; flex-direction: column; }
+        .ie-nav { background: #0c6fd5; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 0 12px; }
+        .ie-navlogo { width: 20px; height: auto; margin-bottom: 12px; }
+        .ie-navi { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: rgb(255 255 255 / 0.72); }
+        .ie-navi.is-on { background: rgb(255 255 255 / 0.18); color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22); }
+        .ie-navlast { margin-top: auto; }
+        .ie-navav { width: 28px; height: 28px; border-radius: 50%; background: #fff; color: #0c6fd5; font: 700 10px/28px var(--font-display); text-align: center; margin-top: 6px; }
         .ie-top { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: #fff; border-bottom: 1px solid var(--color-rule); }
         .ie-top strong { font: 600 14.5px var(--font-display); }
-        .ie-logo { width: 26px; height: 26px; border-radius: 8px; background: #0c6fd5; display: inline-flex; align-items: center; justify-content: center; }
         .ie-seg { display: inline-flex; margin-left: 8px; padding: 3px; border-radius: 9px; background: #eef1f6; font-size: 11.5px; }
         .ie-seg b { background: #fff; border-radius: 7px; padding: 3px 9px; font-weight: 600; box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); } .ie-seg span { padding: 3px 9px; color: var(--color-ink-3); }
         .ie-etog { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px 0 8px; border-radius: 9px; background: var(--color-navy); color: #fff; font-size: 12.5px; font-weight: 600; }
@@ -249,6 +292,9 @@ export default function InsightsEmberShowcase({ lang, ctaHref, copy }: { lang: L
         @keyframes ieDot { 0%, 80%, 100% { opacity: .3; } 40% { opacity: 1; } }
         @media (max-width: 1100px) { .ie-grid { grid-template-columns: 1fr; } }
         @media (max-width: 700px) {
+          .ie-ipad { border-radius: 24px; } .ie-screen { border-radius: 22px; padding: 10px; } .ie-ipad::before { top: 4px; width: 5px; height: 5px; margin-left: -2.5px; }
+          .ie-status { border-radius: 13px 13px 0 0; } .ie-app { border-radius: 0 0 13px 13px; grid-template-columns: 42px minmax(0, 1fr); }
+          .ie-navi { width: 30px; height: 30px; } .ie-navi svg { width: 15px; height: 15px; } .ie-navlogo { width: 16px; } .ie-home { bottom: 14px; width: 100px; margin-left: -50px; }
           .ie-body { grid-template-columns: 1fr; } .ie-ember { border-left: 0; border-top: 1px solid var(--color-rule); }
           .ie-seg { display: none; } .ie-kpis { margin: -44px 6px 0; } .ie-kpi { padding: 9px 8px; } .ie-kpi b { font-size: 16px; }
           .ie-ebody { height: 250px; }

@@ -45,7 +45,7 @@ function Paso1({ lang }: { lang: "es" | "en" }) {
       <Flow d="M230 301 C 268 301, 262 203, 294 203" delay={0.6} />
       <circle cx="330" cy="203" r="50" fill="rgb(12 111 213 / .12)" className="pvx-pulse" />
       <circle cx="330" cy="203" r="36" fill="#15163a" />
-      <path d="M330 183c6 7 10.8 12.8 10.8 19.1a10.8 10.8 0 0 1-21.6 0c0-6.3 4.8-12.1 10.8-19.1Z" fill="#fff" />
+      <image href="/home-v2/flame-isotipo-blanco.png" x="316" y="183" width="28" height="39" />
       <text x="330" y="268" textAnchor="middle" fontSize="15" fontWeight="600" fill="#15163a" style={FONT}>Flame</text>
       <text x="330" y="286" textAnchor="middle" fontSize="12.5" fill="#64748b" style={FONT}>{t.ai}</text>
       <Flow d="M366 203 L 392 203" delay={0.9} />

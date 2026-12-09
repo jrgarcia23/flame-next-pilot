@@ -494,24 +494,26 @@ export default function HomeRestyleTemplate({ cfg, enHref, currentLang = "es", v
       {funcs && cfg.ctaStripBold && (
         <section className="hv2-ctaimg">
           <div className="flame-container hv2-ctaimg-in">
+            <div>
             <p className="hv2-ctaimg-h">{(() => {
               const b = cfg.ctaStripBold!; const m = b.match(/^(.*?)((?:qué pasa|what is happening).*?)([.]?)$/);
               return m ? <>{m[1]}<span>{m[2]}</span>{m[3]}</> : b;
             })()}</p>
             {cfg.ctaStripLight && <p className="hv2-ctaimg-p">{cfg.ctaStripLight}</p>}
-            <a href={t.contactHref} className="cta-btn cta-btn--xl" style={{ background: "var(--color-accent)", color: "#fff", fontWeight: 700 }}>
+            </div>
+            <a href={t.contactHref} className="cta-btn cta-btn--xl flex-shrink-0" style={{ background: "var(--color-accent)", color: "#fff", fontWeight: 700 }}>
               {t.requestDemo}<Icon name="arrow" className="w-4 h-4" />
             </a>
           </div>
           <style>{`
-            .hv2-ctaimg { position: relative; overflow: hidden; color: #fff; padding: 128px 0;
+            .hv2-ctaimg { position: relative; overflow: hidden; color: #fff; padding: 52px 0;
               background: linear-gradient(90deg, rgb(13 14 48 / .94) 0%, rgb(13 14 48 / .82) 45%, rgb(13 14 48 / .45) 100%), url('/home-v2/cta-afluencia.webp') center 40% / cover no-repeat; }
-            .hv2-ctaimg-in { max-width: 1240px; }
-            .hv2-ctaimg-h { font: 400 clamp(34px, 4.4vw, 60px)/1.06 var(--font-display); letter-spacing: -0.025em; max-width: 15ch; margin: 0 0 22px; color: #fff; }
+            .hv2-ctaimg-in { display: flex; align-items: center; justify-content: space-between; gap: 40px; }
+            .hv2-ctaimg-h { font: 400 clamp(24px, 2.3vw, 32px)/1.15 var(--font-display); letter-spacing: -0.02em; margin: 0 0 6px; color: #fff; }
             .hv2-ctaimg-h span { color: var(--color-accent); font-weight: 500; }
-            .hv2-ctaimg-p { font-size: clamp(17px, 1.3vw, 20px); line-height: 1.5; color: rgb(255 255 255 / .8); margin: 0 0 36px; max-width: 46ch; }
+            .hv2-ctaimg-p { font-size: 16.5px; line-height: 1.5; color: rgb(255 255 255 / .8); margin: 0; }
             .cta-btn--xl { font-size: 17px; padding: 16px 32px; }
-            @media (max-width: 900px) { .hv2-ctaimg { padding: 88px 0; background: linear-gradient(180deg, rgb(13 14 48 / .78), rgb(13 14 48 / .9)), url('/home-v2/cta-afluencia.webp') 35% center / cover no-repeat; } }
+            @media (max-width: 900px) { .hv2-ctaimg-in { flex-direction: column; align-items: flex-start; gap: 22px; } .hv2-ctaimg { padding: 48px 0; background: linear-gradient(180deg, rgb(13 14 48 / .78), rgb(13 14 48 / .9)), url('/home-v2/cta-afluencia.webp') 35% center / cover no-repeat; } }
           `}</style>
         </section>
       )}
