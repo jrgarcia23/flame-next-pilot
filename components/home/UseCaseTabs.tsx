@@ -98,7 +98,7 @@ export default function UseCaseTabs({ items, lang }: { items: HomeUseCase[]; lan
         .uct-p { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); align-items: stretch; }
         .uct-p:focus-visible { outline-offset: -4px; }
         /* La captura vive en una zona tintada que sangra hasta el borde de la tarjeta (abajo y a la izquierda) */
-        .uct-cap { background: linear-gradient(160deg, #eef4fb 0%, #e3edf8 100%); padding: clamp(28px, 3.4vw, 48px) 0 0 clamp(28px, 3.4vw, 48px); display: flex; align-items: stretch; }
+        .uct-cap { background: linear-gradient(160deg, #eef4fb 0%, #e3edf8 100%); padding: clamp(28px, 3.4vw, 48px); display: flex; align-items: center; }
         .uct-tx { padding: clamp(32px, 3.6vw, 56px) clamp(28px, 3.4vw, 52px); justify-content: center; }
         .uct-tx { display: flex; flex-direction: column; align-items: flex-start; }
         .uct-tx > * { transition: opacity 240ms var(--out), transform 320ms var(--out); }
@@ -108,11 +108,11 @@ export default function UseCaseTabs({ items, lang }: { items: HomeUseCase[]; lan
         .uct-cap { transition: opacity 240ms var(--out); }
         .is-off .uct-cap { opacity: 0; }
         .uct-scene { position: relative; perspective: 2200px; }
-        .uct-scene { width: 100%; display: flex; }
-        /* La captura ocupa todo el alto de la zona tintada (sin hueco arriba), recortada por abajo y la derecha */
-        .uct-frame { position: relative; flex: 1; min-height: 380px; background: #fff; border-radius: 14px 0 0 0; overflow: hidden;
+        .uct-scene { width: 100%; }
+        /* 9-dic (JR): la imagen se ve ENTERA, con su proporción, sin recortes; centrada en la zona tintada */
+        .uct-frame { position: relative; width: 100%; background: #fff; border-radius: 14px; overflow: hidden;
           box-shadow: 0 0 0 1px var(--ring), 0 18px 44px -22px rgb(21 22 58 / .3); }
-        .uct-shot { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
+        .uct-shot { display: block; width: 100%; height: auto; }
         .uct-tx h3 { font: 400 clamp(30px, 3vw, 42px)/1.06 var(--font-display); letter-spacing: -.022em; margin: 0 0 18px; color: var(--color-navy); }
         .uct-tx p { color: var(--color-ink-2); font-size: 16.5px; line-height: 1.6; margin: 0 0 20px; text-wrap: pretty; }
         .uct-ck { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 20px; width: 100%; list-style: none; padding: 0; margin: 0 0 26px; }
@@ -133,11 +133,9 @@ export default function UseCaseTabs({ items, lang }: { items: HomeUseCase[]; lan
             box-shadow: inset 0 0 0 1px var(--ring); color: var(--color-navy); background: #fff; }
           .uct-tabs button[aria-selected=true] { background: var(--color-navy); color: #fff; box-shadow: none; }
           .uct-p { grid-template-columns: minmax(0, 1fr); align-content: start; }
-          .uct-cap { padding: 20px 0 0 20px; }
+          .uct-cap { padding: 20px; }
           .uct-tx { padding: 24px 20px 28px; }
-          .uct-frame { aspect-ratio: 1.22; min-height: 0; flex: none; width: 100%; }
-          /* La captura se amplía y enfoca su zona útil para que siga legible en móvil */
-          .uct-shot:not(.is-foto) { position: absolute; left: 0; top: 0; width: 190%; max-width: none; height: auto; object-fit: initial; transform: translateX(calc(var(--fx, 0%) * -1)); }
+          /* 9-dic (JR): también en móvil la imagen se ve entera, sin ampliar ni recortar */
           .uct-tx h3 { font-size: 30px; }
           .uct-ck { grid-template-columns: 1fr; }
         }
