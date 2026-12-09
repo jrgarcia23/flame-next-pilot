@@ -691,8 +691,8 @@ export default function HomeRestyleTemplate({ cfg, enHref, currentLang = "es", v
       </>)}
       {v2 && !funcs && <IndustriesList items={inds} title={cfg.industriesTitle} titleHl={cfg.industriesTitleHl} sub={cfg.industriesSub} tone="dark" />}
 
-      {/* 11. COMMUNITY — React puro (no iframe), spacing 100% controlable */}
-      <section className="py-[80px]" style={{ background: "var(--color-paper)" }}>
+      {/* 11. COMMUNITY — React puro (no iframe). Fuera en la home v2 «funcs» (JR, 9-dic) */}
+      {!funcs && (<section className="py-[80px]" style={{ background: "var(--color-paper)" }}>
         <div className="flame-container">
           <div className="text-center mx-auto mb-12" style={{ maxWidth: 820 }}>
             <h2 className="text-[clamp(28px,3vw,40px)] font-medium mb-4" style={{ color: "var(--color-navy)", letterSpacing: "-0.014em", lineHeight: 1.15, fontFamily: "var(--font-display)" }}>
@@ -718,7 +718,7 @@ export default function HomeRestyleTemplate({ cfg, enHref, currentLang = "es", v
           .comm-card { transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1); }
           .comm-card:hover { transform: translateY(-3px); box-shadow: 0 14px 32px -18px rgb(15 23 42 / 0.18); }
         `}</style>
-      </section>
+      </section>)}
 
       {/* 12. FORMULARIO DEMO — mismo patrón que páginas interiores (use cases / sectores) */}
       <section id="contact" className="py-[80px]" style={{ background: "#fff", scrollMarginTop: 80 }}>
