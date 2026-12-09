@@ -489,9 +489,36 @@ export default function HomeRestyleTemplate({ cfg, enHref, currentLang = "es", v
         </section>
       )}
 
+      {/* v2-funcs · CTA con foto (9-dic, JR): frase de la franja CTA del cliente (ctaStripBold/Light, sin tocar el texto)
+          sobre foto real de afluencia con velo navy; separa el proceso (blanco) de casos de uso (ahora también blanco) */}
+      {funcs && cfg.ctaStripBold && (
+        <section className="hv2-ctaimg">
+          <div className="flame-container hv2-ctaimg-in">
+            <p className="hv2-ctaimg-h">{(() => {
+              const b = cfg.ctaStripBold!; const m = b.match(/^(.*?)((?:qué pasa|what is happening).*?)([.]?)$/);
+              return m ? <>{m[1]}<span>{m[2]}</span>{m[3]}</> : b;
+            })()}</p>
+            {cfg.ctaStripLight && <p className="hv2-ctaimg-p">{cfg.ctaStripLight}</p>}
+            <a href={t.contactHref} className="cta-btn cta-btn--xl" style={{ background: "var(--color-accent)", color: "#fff", fontWeight: 700 }}>
+              {t.requestDemo}<Icon name="arrow" className="w-4 h-4" />
+            </a>
+          </div>
+          <style>{`
+            .hv2-ctaimg { position: relative; overflow: hidden; color: #fff; padding: 128px 0;
+              background: linear-gradient(90deg, rgb(13 14 48 / .94) 0%, rgb(13 14 48 / .82) 45%, rgb(13 14 48 / .45) 100%), url('/home-v2/cta-afluencia.webp') center 40% / cover no-repeat; }
+            .hv2-ctaimg-in { max-width: 1240px; }
+            .hv2-ctaimg-h { font: 400 clamp(34px, 4.4vw, 60px)/1.06 var(--font-display); letter-spacing: -0.025em; max-width: 15ch; margin: 0 0 22px; color: #fff; }
+            .hv2-ctaimg-h span { color: var(--color-accent); font-weight: 500; }
+            .hv2-ctaimg-p { font-size: clamp(17px, 1.3vw, 20px); line-height: 1.5; color: rgb(255 255 255 / .8); margin: 0 0 36px; max-width: 46ch; }
+            .cta-btn--xl { font-size: 17px; padding: 16px 32px; }
+            @media (max-width: 900px) { .hv2-ctaimg { padding: 88px 0; background: linear-gradient(180deg, rgb(13 14 48 / .78), rgb(13 14 48 / .9)), url('/home-v2/cta-afluencia.webp') 35% center / cover no-repeat; } }
+          `}</style>
+        </section>
+      )}
+
       {/* v2-funcs · CASOS DE USO — pestañas + captura del dashboard (variante A4 de la maqueta T4b) */}
       {funcs && (
-        <section className="hv2-uc4" style={{ background: "linear-gradient(180deg, #f1f6fb 0%, #e9f2fa 100%)" }}>
+        <section className="hv2-uc4" style={{ background: "#fff" }}>
           <style>{`.hv2-uc4 { padding: 96px 0; } @media (max-width: 900px) { .hv2-uc4 { padding: 64px 0; } }`}</style>
           <div className="flame-container">
             <div className="max-w-[780px]" style={{ marginBottom: 44 }}>
