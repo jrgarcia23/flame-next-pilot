@@ -22,15 +22,18 @@ export const HOME_CFG_ES: HomeRestyleConfig = {
   // PROVISIONAL (frase de la maqueta proceso4, por validar)
   stepsEmber: "Y con Ember AI, pregunta a tus datos lo que quieras y ten la respuesta al momento.",
 
-  // home v2 · diferenciadores. PROVISIONALES: fragmentos literales de las ventajas actuales, a sustituir por los definitivos.
-  diffTitle: "Lo que hace diferente a <span style=\"color:var(--color-accent);font-weight:500\">Flame</span>",
-  diffSub: "Analítica de vídeo con IA que respeta la privacidad, funciona con lo que ya tienes y crece contigo.",
+  // home v2 · bloque HYPERSENSOR (9-dic): sustituye a los diferenciadores. Textos LITERALES de /es/hypersensor/
+  // (titular = franja final, subtítulo = FAQ, tarjetas = pilares); títulos de tarjeta como los pidió Flame (12-nov).
+  diffEyebrow: "Flame Hypersensor",
+  diffTitle: "Tus cámaras ya están instaladas. <span style=\"color:var(--color-accent);font-weight:500\">Conviértelas en analítica avanzada con IA en menos de una semana.</span>",
+  diffSub: "Hypersensor es la tecnología propietaria de Flame que transforma las cámaras de seguridad existentes en sensores analíticos de alto rendimiento mediante software de IA.",
+  diffCta: "Descubre Hypersensor",
+  diffHref: "/es/hypersensor/",
   diff: [
-    { icon: "plug", title: "Plug&play.", titleHl: "", body: "Funciona con tus cámaras CCTV y contadores de personas actuales, sin hardware adicional. En menos de una semana ya tienes analítica con IA." },
-    { icon: "privacy", title: "Privacidad por diseño.", titleHl: "", body: "Flame procesa los datos de forma anónima, sin datos biométricos ni almacenamiento de imágenes, y cumple el RGPD." },
+    { icon: "plug", title: "Plug&play.", titleHl: "", body: "Flame se conecta con tu hardware y fuentes de datos existentes — CCTV, contadores de personas, WiFi o TPV — garantizando una compatibilidad total y una integración sin fricciones." },
+    { icon: "privacy", title: "Privacidad.", titleHl: "", body: "Flame procesa los datos de forma anónima y sin datos biométricos, garantizando el cumplimiento del RGPD y la total privacidad de los visitantes." },
     { icon: "scale", title: "Escalable.", titleHl: "", body: "Desde un solo sitio hasta miles, Flame escala sin esfuerzo. Gestiona cada ubicación a distancia a través de una única plataforma basada en la nube." },
-    { icon: "target", title: "Precisión en cualquier entorno.", titleHl: "", body: "Análisis precisos y coherentes en cada espacio, con cada cámara y sensor supervisados y alertas si algo falla." },
-    { icon: "sparkle", title: "Ember AI.", titleHl: "", body: "El asistente de IA de Flame: busca en tus datos y te responde al momento, y atiende a tus visitantes por chat o WhatsApp." },
+    { icon: "target", title: "Preciso.", titleHl: "", body: "La IA patentada proporciona análisis precisos y coherentes, así como datos listos para la toma de decisiones en todos los entornos." },
   ],
 
   // home v2 · Ember AI como producto: las dos caras (chat de datos para el equipo y asistente de visitantes). PENDIENTE de validar por JR y Flame (17-nov).
@@ -133,15 +136,17 @@ export const HOME_CFG_EN: HomeRestyleConfig = {
   // PROVISIONAL (traducción de la frase de la maqueta proceso4, por validar)
   stepsEmber: "And with Ember AI, ask your data anything and get the answer instantly.",
 
-  // home v2 · differentiators. PROVISIONAL: literal fragments of the current advantages.
-  diffTitle: "What sets <span style=\"color:var(--color-accent);font-weight:500\">Flame apart</span>",
-  diffSub: "AI video analytics that protects privacy, runs on what you already have and grows with you.",
+  // home v2 · HYPERSENSOR block (9-Dec): replaces the differentiators. LITERAL copy from /en/hypersensor/.
+  diffEyebrow: "Flame Hypersensor",
+  diffTitle: "Your cameras are already installed. <span style=\"color:var(--color-accent);font-weight:500\">Turn them into advanced AI analytics in less than a week.</span>",
+  diffSub: "Hypersensor is Flame's proprietary technology that transforms existing security cameras into high-performance analytical sensors through AI software.",
+  diffCta: "Discover Hypersensor",
+  diffHref: "/en/hypersensor/",
   diff: [
-    { icon: "plug", title: "Plug&play.", titleHl: "", body: "Works with your existing CCTV cameras and people counters, with no extra hardware. Get AI analytics up and running in under a week." },
-    { icon: "privacy", title: "Privacy by design.", titleHl: "", body: "Flame processes data anonymously, with no biometric data and no stored images, in full GDPR compliance." },
+    { icon: "plug", title: "Plug&play.", titleHl: "", body: "Flame connects with your existing hardware and data sources — CCTV, people counters, WiFi or POS — ensuring full compatibility and seamless integration." },
+    { icon: "privacy", title: "Privacy by design.", titleHl: "", body: "Flame processes data anonymously and without biometrics, ensuring GDPR compliance and total visitor privacy." },
     { icon: "scale", title: "Scalable.", titleHl: "", body: "From one site to thousands, Flame scales effortlessly. Manage every location remotely through a single cloud-based platform." },
-    { icon: "target", title: "Accuracy in any environment.", titleHl: "", body: "Precise, consistent analytics in every space, with each camera and sensor monitored and alerts if anything goes wrong." },
-    { icon: "sparkle", title: "Ember AI.", titleHl: "", body: "Flame's AI assistant: it searches your data and answers instantly, and serves your visitors by chat or WhatsApp." },
+    { icon: "target", title: "Accurate.", titleHl: "", body: "Proprietary AI delivers precise, consistent analytics and decision-ready data across all environments." },
   ],
 
   // home v2 · Ember AI as a product. PROVISIONAL: current copy, with the name "Ember AI".
