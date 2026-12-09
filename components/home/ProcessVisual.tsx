@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import StepVisual from "@/components/home/ProcessVisuals";
 
 // Home v2 · proceso «más visual» (9-dic, JR pide opciones). Mismos textos que ProcessLinear (lib/home-config.ts);
 // cada paso lleva una imagen REAL del producto: fotograma de la demo (cámara con detecciones, plano con zonas)
@@ -8,7 +9,6 @@ import { useEffect, useRef, useState } from "react";
 //   b · paso a paso: lista a la izquierda (avanza sola) e imagen grande a la derecha
 //   c · zigzag: imagen y texto alternos, unidos por una línea vertical con los números
 type Step = { title: string; desc: string };
-const IMGS = ["/home-v2/proceso/paso1-camara.webp", "/home-v2/proceso/paso2-zonas.webp", "/home-v2/casos/cap-conteo.webp"];
 
 function EmberLine({ text }: { text: string }) {
   const parts = text.split(/(Ember AI)/);
@@ -54,8 +54,8 @@ export default function ProcessVisual({ title, titleHl, rotate, sub, steps, embe
           <ol className="pva">
             {st.map((s, k) => (
               <li key={s.title} className="pva-st">
-                <div className="pva-img"><img src={IMGS[k]} alt="" loading="lazy" /><span className="pv-badge">{String(k + 1).padStart(2, "0")}</span></div>
-                <h3 className="pv-h3">{s.title}</h3>
+                <div className="pva-img"><StepVisual k={k} /></div>
+                <h3 className="pv-h3"><span className="pva-n">{String(k + 1).padStart(2, "0")}</span>{s.title}</h3>
                 <p className="pv-p">{desc(s, k)}</p>
               </li>
             ))}
@@ -76,7 +76,7 @@ export default function ProcessVisual({ title, titleHl, rotate, sub, steps, embe
               ))}
             </ol>
             <div className="pvb-stage" aria-hidden="true">
-              {st.map((s, k) => <img key={s.title} src={IMGS[k]} alt="" className={k === on ? "is-on" : ""} loading="lazy" />)}
+              {st.map((s, k) => <div key={s.title} className={`pvb-sl${k === on ? " is-on" : ""}`}><StepVisual k={k} /></div>)}
             </div>
           </div>
         )}
@@ -85,7 +85,7 @@ export default function ProcessVisual({ title, titleHl, rotate, sub, steps, embe
           <ol className="pvc">
             {st.map((s, k) => (
               <li key={s.title} className="pvc-st">
-                <div className="pvc-img"><img src={IMGS[k]} alt="" loading="lazy" /></div>
+                <div className="pvc-img"><StepVisual k={k} /></div>
                 <span className="pvc-node">{String(k + 1).padStart(2, "0")}</span>
                 <div className="pvc-tx"><h3 className="pv-h3">{s.title}</h3><p className="pv-p">{desc(s, k)}</p></div>
               </li>
@@ -111,13 +111,14 @@ export default function ProcessVisual({ title, titleHl, rotate, sub, steps, embe
         .pv img { display: block; width: 100%; }
 
         /* A · tarjetas con imagen */
+        .pva-n { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; margin-right: 10px; border-radius: 50%; background: var(--color-navy); color: #fff; font: 500 12px/1 var(--font-display); letter-spacing: .04em; vertical-align: 3px; }
         .pva { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; list-style: none; margin: 0; padding: 0; }
         .pva::before { content: ""; position: absolute; top: calc(var(--imgh, 210px) / 2); left: 8%; right: 8%; height: 2px; z-index: 0;
           background-image: radial-gradient(circle, var(--color-accent) 1.6px, transparent 1.8px); background-size: 12px 2px; background-repeat: repeat-x; animation: pvFlujo 1.6s linear infinite; }
         .pva-st { position: relative; z-index: 1; }
         .pva-img { position: relative; height: var(--imgh, 210px); border-radius: 16px; overflow: hidden; background: #f3f6fa; margin-bottom: 24px;
           box-shadow: 0 0 0 1px rgb(21 22 58 / .08), 0 22px 48px -26px rgb(21 22 58 / .35); }
-        .pva-img img { height: 100%; object-fit: cover; object-position: 0 0; }
+        
 
         /* B · paso a paso */
         .pvb { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; }
@@ -134,8 +135,8 @@ export default function ProcessVisual({ title, titleHl, rotate, sub, steps, embe
         @keyframes pvBar { from { width: 0; } to { width: 100%; } }
         .pvb-stage { position: relative; aspect-ratio: 1.6; border-radius: 18px; overflow: hidden; background: #f3f6fa;
           box-shadow: 0 0 0 1px rgb(21 22 58 / .08), 0 40px 80px -40px rgb(21 22 58 / .4); }
-        .pvb-stage img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: 0 0; opacity: 0; transform: scale(1.02); transition: opacity 500ms ease, transform 700ms ease; }
-        .pvb-stage img.is-on { opacity: 1; transform: none; }
+        .pvb-sl { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: 0 0; opacity: 0; transform: scale(1.02); transition: opacity 500ms ease, transform 700ms ease; }
+        .pvb-sl.is-on { opacity: 1; transform: none; }
 
         /* C · zigzag */
         .pvc { position: relative; list-style: none; margin: 0 auto; padding: 0; max-width: 1060px; display: grid; gap: 56px; }
@@ -143,7 +144,7 @@ export default function ProcessVisual({ title, titleHl, rotate, sub, steps, embe
           background-image: radial-gradient(circle, var(--color-accent) 1.6px, transparent 1.8px); background-size: 2px 12px; background-repeat: repeat-y; animation: pvFlujoV 1.6s linear infinite; }
         .pvc-st { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 88px minmax(0, 1fr); align-items: center; }
         .pvc-img { border-radius: 16px; overflow: hidden; aspect-ratio: 1.6; background: #f3f6fa; box-shadow: 0 0 0 1px rgb(21 22 58 / .08), 0 22px 48px -26px rgb(21 22 58 / .35); }
-        .pvc-img img { height: 100%; object-fit: cover; object-position: 0 0; }
+        
         .pvc-node { grid-column: 2; justify-self: center; position: relative; z-index: 1; width: 52px; height: 52px; border-radius: 50%; background: var(--color-navy); color: #fff;
           font: 500 15px/52px var(--font-display); text-align: center; box-shadow: 0 0 0 10px #fff; }
         .pvc-st .pvc-img { grid-column: 1; grid-row: 1; } .pvc-st .pvc-tx { grid-column: 3; grid-row: 1; }
@@ -153,7 +154,7 @@ export default function ProcessVisual({ title, titleHl, rotate, sub, steps, embe
 
         @media (max-width: 900px) {
           .pv { padding: 64px 0; } .pv-head { margin-bottom: 40px; } .pv-h2 { font-size: 31px; }
-          .pva { grid-template-columns: 1fr; gap: 36px; } .pva::before { display: none; } .pva-img { height: auto; } .pva-img img { height: auto; }
+          .pva { grid-template-columns: 1fr; gap: 36px; } .pva::before { display: none; } .pva-img { height: auto; aspect-ratio: 1.6; }
           .pvb { grid-template-columns: 1fr; gap: 24px; } .pvb-stage { order: -1; }
           .pvc::before { left: 26px; } .pvc { gap: 40px; }
           .pvc-st, .pvc-st:nth-child(even) { grid-template-columns: 52px minmax(0, 1fr); gap: 8px 18px; align-items: start; }
@@ -161,7 +162,7 @@ export default function ProcessVisual({ title, titleHl, rotate, sub, steps, embe
           .pvc-st .pvc-img, .pvc-st:nth-child(even) .pvc-img { grid-column: 2; grid-row: 2; }
           .pvc-st .pvc-tx, .pvc-st:nth-child(even) .pvc-tx { grid-column: 2; grid-row: 1; text-align: left; justify-self: start; }
         }
-        @media (prefers-reduced-motion: reduce) { .pva::before, .pvc::before, .pvb-bar { animation: none !important; } .pv-hl { animation: none; } .pvb-stage img { transition: none; } }
+        @media (prefers-reduced-motion: reduce) { .pva::before, .pvc::before, .pvb-bar { animation: none !important; } .pv-hl { animation: none; } .pvb-sl { transition: none; } }
       `}</style>
     </section>
   );
