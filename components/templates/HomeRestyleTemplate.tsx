@@ -46,9 +46,6 @@ export type HomeRestyleConfig = {
   advantageSub: string;
   diffTitle?: string;   // home v2 · titular del bloque de diferenciadores
   diffSub?: string;
-  diffEyebrow?: string; // home v2 · antetítulo del bloque (Hypersensor)
-  diffCta?: string;     // home v2 · botón bajo las tarjetas
-  diffHref?: string;
   // PRIVACY / REPORTS / INTEGRATION (3 stripes alternating image-text)
   privacyTitle: string;
   privacyTitleHl: string;
@@ -199,18 +196,11 @@ export default function HomeRestyleTemplate({ cfg, enHref, currentLang = "es", v
         `}</style>
       </section>
 
-      {/* v2-funcs · PROCESO — componente React (variante A de proceso4) en lugar del iframe del WP antiguo */}
-      {funcs && (
-        <ProcessLinear title={cfg.stepsTitle} titleHl={cfg.stepsTitleHl} rotate={cfg.stepsTitleRotate} sub={cfg.stepsSub}
-          steps={cfg.steps.map((st) => ({ title: st.title, desc: st.desc }))} ember={cfg.stepsEmber} />
-      )}
-
-      {/* v2-funcs · HYPERSENSOR (antes ventajas/diferenciadores) — tras el proceso (JR, 9-dic), 3 columnas separadas por líneas, fondo paper */}
+      {/* v2-funcs · VENTAJAS — tras los logos de clientes (pegados al hero), 3 columnas separadas por líneas, fondo paper */}
       {funcs && (
         <section className="py-[88px] relative overflow-hidden" style={{ background: "var(--color-paper)", color: "var(--color-navy)" }}>
           <div className="flame-container relative z-10">
             <div className="text-center mx-auto" style={{ maxWidth: 780, marginBottom: 56 }}>
-              {cfg.diff && cfg.diffEyebrow && <span className="hv2-adv-eyebrow">{cfg.diffEyebrow}</span>}
               <h2 className="text-[clamp(30px,3.2vw,46px)] font-normal hv2-adv-h" style={{ letterSpacing: "-0.02em", lineHeight: 1.1, fontFamily: "var(--font-display)" }}
                 dangerouslySetInnerHTML={{ __html: (cfg.diff && cfg.diffTitle) || cfg.advantageTitle }} />
               <p className="mt-4 text-[clamp(16px,1.2vw,18px)] leading-[1.6]" style={{ color: "var(--color-ink-2)" }}>{(cfg.diff && cfg.diffSub) || cfg.advantageSub}</p>
@@ -231,14 +221,8 @@ export default function HomeRestyleTemplate({ cfg, enHref, currentLang = "es", v
                 </div>
               ))}
             </div>
-            {cfg.diff && cfg.diffCta && cfg.diffHref && (
-              <div className="text-center" style={{ marginTop: 52 }}>
-                <a href={cfg.diffHref} className="cta-btn cta-btn--lg" style={{ background: "var(--color-navy)", color: "#fff", fontWeight: 700 }}>{cfg.diffCta} <Icon name="arrow" className="w-4 h-4" /></a>
-              </div>
-            )}
           </div>
           <style>{`
-            .hv2-adv-eyebrow { display: inline-block; font-size: 12.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-deep); margin-bottom: 14px; }
             .hv2-adv-h { color: var(--color-navy); }
             .hv2-adv-h span { color: var(--color-accent); }
             .hv2-advrow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -274,6 +258,12 @@ export default function HomeRestyleTemplate({ cfg, enHref, currentLang = "es", v
             }
           `}</style>
         </section>
+      )}
+
+      {/* v2-funcs · PROCESO — componente React (variante A de proceso4) en lugar del iframe del WP antiguo */}
+      {funcs && (
+        <ProcessLinear title={cfg.stepsTitle} titleHl={cfg.stepsTitleHl} rotate={cfg.stepsTitleRotate} sub={cfg.stepsSub}
+          steps={cfg.steps.map((st) => ({ title: st.title, desc: st.desc }))} ember={cfg.stepsEmber} />
       )}
 
       {/* 3. STEPS — iframe del WP original con auto-resize (home de siempre; en v2 no se carga) */}
