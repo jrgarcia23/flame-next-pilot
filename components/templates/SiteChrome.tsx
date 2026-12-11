@@ -445,6 +445,30 @@ export function SiteFooter({ currentLang = "es" }: { currentLang?: "es" | "en" }
             <p className="text-[14.5px] leading-relaxed" style={{ color: "var(--color-ink-2)", maxWidth: "30ch" }}>
               {copy.desc}
             </p>
+            {/* Sellos de certificación: mismos logos y enlaces que el pie de neodoc.es */}
+            <div className="flex items-center gap-4 mt-1">
+              <img
+                src="/certs/applus-iso27001-si1067.png"
+                alt="Applus ISO 27001 SI-1067/25"
+                width={70}
+                height={120}
+                style={{ height: 96, width: "auto", objectFit: "contain", display: "block" }}
+              />
+              <a
+                href="https://www.neodoc.es/certs/certificado-ens-neodoc-media-2026.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={currentLang === "en" ? "View ENS MEDIUM category certificate (PDF)" : "Ver certificado ENS Categoría MEDIA (PDF)"}
+              >
+                <img
+                  src="/certs/ens-categoria-media.png"
+                  alt={currentLang === "en" ? "ENS MEDIUM category — Royal Decree 311/2022" : "ENS Categoría MEDIA — RD 311/2022"}
+                  width={100}
+                  height={120}
+                  style={{ height: 96, width: "auto", objectFit: "contain", display: "block" }}
+                />
+              </a>
+            </div>
           </div>
           {cols.map((c) => (
             <div key={c.title}>
