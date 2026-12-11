@@ -632,7 +632,6 @@ const nextConfig: NextConfig = {
       { source: "/es/manana-webinar-flame-analitica-para-retail-store-analytics", destination: "/es/comunidad/",  permanent: true },
       { source: "/es/movilidad-y-omnichannel-dos-claves-en-el-retail",         destination: "/es/comunidad/",  permanent: true },
       { source: "/es/proximo-webinar-flame-analitica-big-data-y-engagement-marketing-avanzado-para-centros-comerciales", destination: "/es/comunidad/",  permanent: true },
-      { source: "/es/proyecto-spaces-sentiment-analysis-3s-ai",                destination: "/es/comunidad/",  permanent: true },
       { source: "/es/retail-companies-increase-hiring-25-spain-2013",          destination: "/es/comunidad/",  permanent: true },
       { source: "/es/shopper-funnel-tus-clientes-llegan-hasta-el-final",       destination: "/es/comunidad/",  permanent: true },
       { source: "/es/smart-restroom-management-optimizando-recursos-en-espacios-fisicos", destination: "/es/comunidad/",  permanent: true },

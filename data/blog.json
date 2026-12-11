@@ -15776,8 +15776,8 @@
       "type": "post",
       "title": "Proyecto Spaces Sentiment Analysis 3S-AI",
       "excerpt": "Proyectos de I+D (Programa RIS3 Empresa) IDE/2024/000548 FLAME ANALYTICS, S.L. está llevando a cabo este proyecto con el objetivo de desarrollar una herramienta basada en un modelo de aprendizaje automático que analice las opiniones vertidas en soportes digitales (Redes sociales, reseñas, emails, etc) para identificar patrones lingüísticos con los que poder realizar un análisis del sentimiento de dichos comentarios y así determinar si el tono emocional es positivo, negativo o neutro, usando modelos pre entrenados como Bert.\n",
-      "html": "<p>Proyectos de I+D (Programa RIS3 Empresa)</p>\n<p>IDE/2024/000548</p>\n<p>FLAME ANALYTICS, S.L. está llevando a cabo este proyecto con el objetivo de desarrollar una herramienta basada en un modelo de aprendizaje automático que analice las opiniones<br />\nvertidas en soportes digitales (Redes sociales, reseñas, emails, etc) para identificar patrones lingüísticos con los que poder realizar un análisis del sentimiento de dichos comentarios y así<br />\ndeterminar si el tono emocional es positivo, negativo o neutro, usando modelos pre entrenados como Bert.</p>\n<p><img loading=\"lazy\" decoding=\"async\" class=\"aligncenter size-full wp-image-58696\" src=\"https://uryoqblopkijfqnzquhm.supabase.co/storage/v1/object/public/blog-media/2025/03/subveniona.jpg\" alt=\"\" width=\"678\" height=\"216\" srcset=\"https://uryoqblopkijfqnzquhm.supabase.co/storage/v1/object/public/blog-media/2025/03/subveniona.jpg 678w, https://uryoqblopkijfqnzquhm.supabase.co/storage/v1/object/public/blog-media/2025/03/subveniona-300x96.jpg 300w\" sizes=\"(max-width: 678px) 100vw, 678px\" /></p>\n",
-      "date": "2025-02-14T14:00:00",
+      "html": "<p>Proyectos de I+D (Programa RIS3 Empresa)</p>\n<p>IDE/2024/000548</p>\n<p>FLAME ANALYTICS, S.L. está llevando a cabo este proyecto con el objetivo de desarrollar una herramienta basada en un modelo de aprendizaje automático que analice las opiniones<br />\nvertidas en soportes digitales (Redes sociales, reseñas, emails, etc) para identificar patrones lingüísticos con los que poder realizar un análisis del sentimiento de dichos comentarios y así<br />\ndeterminar si el tono emocional es positivo, negativo o neutro, usando modelos pre entrenados como Bert.</p>\n",
+      "date": "2024-02-14T14:00:00",
       "modified": "2026-03-23T10:40:46",
       "hero": "",
       "category": {
@@ -15785,7 +15785,7 @@
         "name": "Blog"
       },
       "link_legacy": "",
-      "status": "draft",
+      "status": "published",
       "thumbnail": ""
     },
     {
